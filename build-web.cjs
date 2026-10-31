@@ -1,0 +1,13 @@
+const fs=require('node:fs'),path=require('node:path');
+const root=__dirname;
+const html=fs.readFileSync(path.join(root,'web-template.html'),'utf8');
+let css=fs.readFileSync(path.join(root,'zonefall.css'),'utf8');
+const embedded={characters:[],props:[]};
+for(const group of Object.keys(embedded))for(let i=0;i<8;i++)embedded[group].push('data:image/png;base64,'+fs.readFileSync(path.join(root,'assets',group,i+'.png')).toString('base64'));
+const lobby='data:image/jpeg;base64,'+fs.readFileSync(path.join(root,'assets/lobby.jpg')).toString('base64');
+css=css.split('assets/lobby.jpg').join(lobby);
+const platform=fs.readFileSync(path.join(root,'platform.js'),'utf8');
+const js=fs.readFileSync(path.join(root,'zonefall.js'),'utf8');
+const output=html.replace('<link rel="stylesheet" href="zonefall.css">',()=>'<style>'+css+'</style>').replace('<script src="platform.js"></script>',()=>'<script>window.ZonefallAssets='+JSON.stringify(embedded)+';</script><script>'+platform+'</script>').replace('<script src="zonefall.js"></script>',()=>'<script>'+js+'</script>');
+fs.writeFileSync(path.join(root,'Play-Zonefall.html'),output);
+console.log('Built self-contained Play-Zonefall.html');

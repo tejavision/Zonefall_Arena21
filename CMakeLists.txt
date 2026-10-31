@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.20)
+project(Zonefall LANGUAGES CXX)
+if(NOT WIN32)
+  message(FATAL_ERROR "Native game requires Windows.")
+endif()
+add_executable(Zonefall WIN32 main.cpp)
+target_compile_features(Zonefall PRIVATE cxx_std_17)
+target_link_libraries(Zonefall PRIVATE gdiplus user32 gdi32)
+if(MSVC)
+  target_compile_options(Zonefall PRIVATE /W4 /utf-8)
+elseif(MINGW)
+  target_link_options(Zonefall PRIVATE -municode -static-libgcc -static-libstdc++)
+endif()
+add_custom_command(TARGET Zonefall POST_BUILD
+  COMMAND ${CMAKE_COMMAND} -E copy_directory
+  "${CMAKE_CURRENT_SOURCE_DIR}/assets" "$<TARGET_FILE_DIR:Zonefall>/assets")
