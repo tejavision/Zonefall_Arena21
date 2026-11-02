@@ -1,8 +1,9 @@
-# Zonefall offline Android Studio delivery
+# Zonefall Android — Trolley update
 
-Download `Zonefall-Android-Studio.zip`, extract it, and open the folder containing `settings.gradle` in Android Studio. Use JDK 21 and Android SDK Platform 36. The package is an offline side-view game with bots and eight 2D background scenes. `README-FIRST.md` inside the ZIP has setup instructions.
+Download Zonefall-Android-Studio.zip using Download raw file and extract it. Open the folder containing settings.gradle in Android Studio with JDK 21 and SDK 36. The project retains the original Android WebView architecture and offline play.
 
-ZIP size: 88,688,413 bytes.
-SHA-256: d2b1080390387ef539f97dc5a41f064119403e0e7a1f01ad6e751c5a46d3f7b4
+Colorful heroes, UFO-delivered map-specific robots, automatic trolley travel and scrolling 2D scenery. Robots have 80 HP. One coin per kill is immediately added and saved; training gives no currency. Completion bonuses remain separate.
 
-Android debug compilation and 21 side-view plus 58 shared/legacy checks passed. Physical-device testing remains pending.
+Zonefall-Trolley-Gameplay.webm is a real Chromium recording, not a concept render. The recording includes automated aiming and a controlled grenade test. Six kills produced six saved coins in the final run. Nine integration checks and the Android debug build passed. Physical phone/emulator testing remains outstanding.
+
+ZIP SHA256: dcec2119b909ec17849e5836909e917c18d8b7fbc4560f9cec80b15f50ea01c5
