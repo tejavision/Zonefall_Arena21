@@ -1,9 +1,11 @@
-# Zonefall Android — Trolley update
+# Zonefall — Original Game / Frontline Polish
 
-Download Zonefall-Android-Studio.zip using Download raw file and extract it. Open the folder containing settings.gradle in Android Studio with JDK 21 and SDK 36. The project retains the original Android WebView architecture and offline play.
+This delivery uses the newly uploaded original Zonefall-Mobile-Desktop-Final.zip. Download **Zonefall-Android-Studio.zip** with GitHub's **Download raw file**, extract it and open the folder containing settings.gradle in Android Studio (JDK 21, SDK 36). Sign in to this repository if GitHub asks.
 
-Colorful heroes, UFO-delivered map-specific robots, automatic trolley travel and scrolling 2D scenery. Robots have 80 HP. One coin per kill is immediately added and saved; training gives no currency. Completion bonuses remain separate.
+Includes the reference-based sunset lobby, colored tab skins, Barlow font, compact phone HUD, larger animated operators/enemies, saved costume studio and vault, tactical arena layouts and a campaign continuing past level 120. Ground textures, coherent lighting/weather, searchlights, surface impacts, layered 2D smoke/explosions, critical/shield feedback, directional hit indicators, recoil, destructible cover and a slowed mission finish are included. Original offline combat, weapon stats and prices are preserved.
 
-Zonefall-Trolley-Gameplay.webm is a real Chromium recording, not a concept render. The recording includes automated aiming and a controlled grenade test. Six kills produced six saved coins in the final run. Nine integration checks and the Android debug build passed. Physical phone/emulator testing remains outstanding.
+**Zonefall-Original-Polished-Gameplay.webm** is a browser recording of the actual updated game with scripted UI actions and aiming. It is not an image-generated gameplay concept. Screenshots show the actual mobile lobby, costume studio and combat.
 
-ZIP SHA256: dcec2119b909ec17849e5836909e917c18d8b7fbc4560f9cec80b15f50ea01c5
+Validation: 36 core checks and 14 browser integration checks passed with no runtime errors or missing assets. Android debug and device-test APKs compiled successfully. Physical Android phone/emulator testing remains unrun.
+
+ZIP SHA256: 68f97797e37ed3091802d67d8ea3818d922e8f35d494a90017873f8136d01b3f
