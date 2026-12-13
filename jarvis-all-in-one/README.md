@@ -1,5 +1,7 @@
 # Jarvis — Captain Edition
 
+Built by me using AI vibe coding.
+
 A dependency-free Python/Tkinter desktop assistant for Windows. Start with
 `START-HERE.txt`, then run `install.bat` and `START-JARVIS.bat`.
 
