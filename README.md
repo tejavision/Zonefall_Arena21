@@ -23,13 +23,13 @@ You drop into a walled arena, a closing zone shrinks the safe area, and AI bots 
 
 ## What works today, and what does not
 
-**Works:** the browser game. `node smoke-test.cjs` runs 36 automated checks against the game logic with a simulated canvas and audio object, and they pass. The checks walk all 120 levels and all 23 arena layouts.
+**Works:** the browser game. `node smoke-test.cjs` runs 36 automated checks against the game logic with a simulated canvas and audio object. On a clean checkout 33 of them pass, covering all 120 levels, all 23 arena layouts, combat, purchases and saving. The run then stops at the check that reads `assets/`, because that folder is not committed (see below).
 
 **Not included or not verified:**
 
 - **No Android build.** This repo has no Gradle or Android Studio project. `BUILD-REPORT.md` records an Android build attempt that did not complete, so no APK exists.
 - **The Windows prototype is a prototype**, not the campaign: one arena, 15 bots, the rifle only.
-- **Source artwork is missing.** `ARTWORK.md` and `build-web.cjs` refer to an `assets/` folder (16 sprite PNGs, a lobby image, two atlases), but that folder is not committed. `node build-web.cjs` cannot run until it is there. The artwork itself is embedded in `Play-Zonefall.html`.
+- **Source artwork is missing.** `ARTWORK.md` and `build-web.cjs` refer to an `assets/` folder (16 sprite PNGs, a lobby image, two atlases), but that folder is not committed. `node build-web.cjs` cannot run, and the last three smoke checks cannot pass, until it is there. The artwork itself is embedded in `Play-Zonefall.html`.
 - **No real rendering, audio or device testing.** The Node checks simulate canvas and audio, so frame rate, real rendering and real multitouch hardware are untested.
 - **Sign-in and ads are placeholders.** Google and Facebook sign-in are not configured. The Android ad hooks in `platform.js` are test placements only.
 
