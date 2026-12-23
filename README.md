@@ -4,7 +4,9 @@ A top-down 2D survival shooter that runs in one HTML file in the browser, plus a
 
 ## Play it
 
-Open **`Play-Zonefall.html`** in a browser. It is a single self-contained file (about 5 MB, artwork included), so it runs offline with no server and no install.
+**[Play Zonefall in your browser](https://tejavision.github.io/Zonefall_Arena21/)** - nothing to install. It is a single self-contained HTML file of about 5 MB with the artwork inside, so the first load takes a few seconds and after that it runs offline.
+
+You can also open **`Play-Zonefall.html`** straight from this repo or from a download: it needs no server and no install.
 
 ## The game
 
@@ -29,7 +31,7 @@ You drop into a walled arena, a closing zone shrinks the safe area, and AI bots 
 
 - **No Android build.** This repo has no Gradle or Android Studio project. `BUILD-REPORT.md` records an Android build attempt that did not complete, so no APK exists.
 - **The Windows prototype is a prototype**, not the campaign: one arena, 15 bots, the rifle only.
-- **Source artwork is missing.** `ARTWORK.md` and `build-web.cjs` refer to an `assets/` folder (16 sprite PNGs, a lobby image, two atlases), but that folder is not committed. `node build-web.cjs` cannot run, and the last three smoke checks cannot pass, until it is there. The artwork itself is embedded in `Play-Zonefall.html`.
+- **The artwork lives inside the built file.** `ARTWORK.md` and `build-web.cjs` work from an `assets/` folder (16 sprite PNGs and the lobby image) that is not committed. The same artwork is embedded in `Play-Zonefall.html` as base64, so `node extract-assets.cjs` writes it back out to `assets/`. After that one command a clean clone builds and the full suite passes (36 of 36 checks). The two source atlases named in `ARTWORK.md` cannot be recovered from the built file; the sprites cut from them can.
 - **No real rendering, audio or device testing.** The Node checks simulate canvas and audio, so frame rate, real rendering and real multitouch hardware are untested.
 - **Sign-in and ads are placeholders.** Google and Facebook sign-in are not configured. The Android ad hooks in `platform.js` are test placements only.
 
@@ -38,6 +40,8 @@ You drop into a walled arena, a closing zone shrinks the safe area, and AI bots 
 | Path | What it is |
 | --- | --- |
 | `Play-Zonefall.html` | Built, self-contained browser game. This is the file to open. |
+| `index.html` | Sends the GitHub Pages link to `Play-Zonefall.html`. |
+| `extract-assets.cjs` | Rebuilds `assets/` from the artwork embedded in `Play-Zonefall.html`. |
 | `zonefall.js` | The whole game: arenas, levels, combat, bots, economy, saving. |
 | `zonefall.css` | Lobby, HUD and menu styling. |
 | `web-template.html` | The template `build-web.cjs` fills in. |
@@ -54,21 +58,25 @@ You drop into a walled arena, a closing zone shrinks the safe area, and AI bots 
 
 ### Browser game
 
-Open `Play-Zonefall.html` directly. To rebuild it from source:
+Open `Play-Zonefall.html` directly, or play the hosted copy at https://tejavision.github.io/Zonefall_Arena21/.
+
+To rebuild it from source on a fresh clone, recover the artwork first, then build:
 
 ```
+node extract-assets.cjs
 node build-web.cjs
 ```
 
-That needs Node and the `assets/` folder described above.
+`extract-assets.cjs` needs only Node. It reads the artwork out of `Play-Zonefall.html` and writes `assets/characters/0-7.png`, `assets/props/0-7.png` and `assets/lobby.jpg`, which is what `build-web.cjs` and the tests read.
 
 ### Tests
 
 ```
+node extract-assets.cjs   # once, on a fresh clone
 node smoke-test.cjs
 ```
 
-Node 18 or newer, no dependencies.
+Node 18 or newer, no dependencies. All 36 checks pass on a clean clone after `extract-assets.cjs`.
 
 ### Windows prototype
 
@@ -95,7 +103,7 @@ Vanilla JavaScript with Canvas 2D, CSS, WebAudio and localStorage. No framework,
 
 Three small projects live here that are not part of the game:
 
-- `calculate-ai-pwa`: an offline calculator PWA with an "Ask AI" tab.
+- `calculate-ai-pwa`: an offline calculator PWA. Its "Ask AI" tab needs a server-side proxy to hold the API key, so it does not answer as shipped; its own README says why and what it would take.
 - `jarvis-all-in-one`: a Windows Python/Tkinter desktop assistant.
 - `consistent-2d-reels`: a skill prompt for making consistent 2D animation reels.
 
