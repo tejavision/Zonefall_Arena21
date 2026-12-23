@@ -8,6 +8,10 @@ A top-down 2D survival shooter that runs in one HTML file in the browser, plus a
 
 You can also open **`Play-Zonefall.html`** straight from this repo or from a download: it needs no server and no install.
 
+![Zonefall, mission 1](docs/zonefall-mission-1.png)
+
+*Mission 1, Training Grounds: ten bots, a closing zone and the Vanguard rifle. Captured from the hosted build.*
+
 ## The game
 
 You drop into a walled arena, a closing zone shrinks the safe area, and AI bots hunt you. Stay alive until the last one is down.
