@@ -1,16 +1,18 @@
 # Zonefall: Arena Legends
 
-A top-down 2D survival shooter that runs in one HTML file in the browser, plus a small Windows C++ prototype of the same idea.
+**A top-down 2D survival shooter in one HTML file.** 120 campaign missions, 23 arenas, AI bots that hunt you, three weapons, touch controls on a phone and WASD plus mouse on a desktop. No install, no account, no network calls: it runs offline in a browser tab.
+
+[**▶ Play Zonefall in your browser**](https://tejavision.github.io/Zonefall_Arena21/) - one click, nothing to install. About 640 KB, drawn in code, loads in a second.
+
+![Zonefall, mission 1](docs/zonefall-mission-1.png)
+
+*Mission 1, Training Grounds: ten bots, a closing zone and the Vanguard rifle. Captured from the hosted build.*
 
 ## Play it
 
 **[Play Zonefall in your browser](https://tejavision.github.io/Zonefall_Arena21/)** - nothing to install. It is a single self-contained HTML file of about 640 KB. Every arena, character and monster in it is drawn in code, so it loads fast and runs offline.
 
 You can also open **`Play-Zonefall.html`** straight from this repo or from a download: it needs no server and no install.
-
-![Zonefall, mission 1](docs/zonefall-mission-1.png)
-
-*Mission 1, Training Grounds: ten bots, a closing zone and the Vanguard rifle. Captured from the hosted build.*
 
 ## The game
 
@@ -113,6 +115,10 @@ Three small projects live here that are not part of the game:
 - `consistent-2d-reels`: a skill prompt for making consistent 2D animation reels.
 
 Each folder has its own README.
+
+## Feedback
+
+Found a bug, or a mission that cannot be finished? [Open an issue](https://github.com/tejavision/Zonefall_Arena21/issues/new) with the mission number and what happened. Balance notes are welcome too: which arena is too hard, which weapon feels wrong.
 
 ## AI assistance
 
