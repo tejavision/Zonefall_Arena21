@@ -4,7 +4,7 @@ A top-down 2D survival shooter that runs in one HTML file in the browser, plus a
 
 ## Play it
 
-**[Play Zonefall in your browser](https://tejavision.github.io/Zonefall_Arena21/)** - nothing to install. It is a single self-contained HTML file of about 5 MB with the artwork inside, so the first load takes a few seconds and after that it runs offline.
+**[Play Zonefall in your browser](https://tejavision.github.io/Zonefall_Arena21/)** - nothing to install. It is a single self-contained HTML file of about 640 KB. Every arena, character and monster in it is drawn in code, so it loads fast and runs offline.
 
 You can also open **`Play-Zonefall.html`** straight from this repo or from a download: it needs no server and no install.
 
@@ -29,13 +29,13 @@ You drop into a walled arena, a closing zone shrinks the safe area, and AI bots 
 
 ## What works today, and what does not
 
-**Works:** the browser game. `node smoke-test.cjs` runs 36 automated checks against the game logic with a simulated canvas and audio object. On a clean checkout 33 of them pass, covering all 120 levels, all 23 arena layouts, combat, purchases and saving. The run then stops at the check that reads `assets/`, because that folder is not committed (see below).
+**Works:** the browser game. `node smoke-test.cjs` runs 36 automated checks against the game logic with a simulated canvas and audio object, and on a clean checkout all 36 pass. They cover all 120 levels, all 23 arena layouts, combat, purchases, saving and the self-contained build.
 
 **Not included or not verified:**
 
 - **No Android build.** This repo has no Gradle or Android Studio project. `BUILD-REPORT.md` records an Android build attempt that did not complete, so no APK exists.
 - **The Windows prototype is a prototype**, not the campaign: one arena, 15 bots, the rifle only.
-- **The artwork lives inside the built file.** `ARTWORK.md` and `build-web.cjs` work from an `assets/` folder (16 sprite PNGs and the lobby image) that is not committed. The same artwork is embedded in `Play-Zonefall.html` as base64, so `node extract-assets.cjs` writes it back out to `assets/`. After that one command a clean clone builds and the full suite passes (36 of 36 checks). The two source atlases named in `ARTWORK.md` cannot be recovered from the built file; the sprites cut from them can.
+- **The in-game art is drawn in code.** `zonefall-art.js` paints each arena's ground, paths, props and cover from seeded noise and gradients, and draws the fighters as rigged figures whose legs, arms, hands and rifle move with walking, aiming and firing. There are no character or prop sprite sheets left in the game. The only image is the lobby background `assets/lobby.jpg`, embedded as base64 in the built file; `node extract-assets.cjs` writes it back out if a clean clone needs to rebuild.
 - **No real rendering, audio or device testing.** The Node checks simulate canvas and audio, so frame rate, real rendering and real multitouch hardware are untested.
 - **Sign-in and ads are placeholders.** Google and Facebook sign-in are not configured. The Android ad hooks in `platform.js` are test placements only.
 
@@ -47,6 +47,7 @@ You drop into a walled arena, a closing zone shrinks the safe area, and AI bots 
 | `index.html` | Sends the GitHub Pages link to `Play-Zonefall.html`. |
 | `extract-assets.cjs` | Rebuilds `assets/` from the artwork embedded in `Play-Zonefall.html`. |
 | `zonefall.js` | The whole game: arenas, levels, combat, bots, economy, saving. |
+| `zonefall-art.js` | The procedural art layer: terrain, props, cover and the animated fighters. |
 | `zonefall.css` | Lobby, HUD and menu styling. |
 | `web-template.html` | The template `build-web.cjs` fills in. |
 | `platform.js` | Account and privacy modals, plus the optional Android bridge. |
