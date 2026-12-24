@@ -59,7 +59,6 @@ You drop into a walled arena, a closing zone shrinks the safe area, and AI bots 
 | `privacy-policy.html` | Privacy notice for the guest build. |
 | `ARTWORK.md` | How the sprite and lobby art was generated. |
 | `BUILD-REPORT.md` | Build and test status, including the failed Android attempt. |
-| `calculate-ai-pwa/`, `jarvis-all-in-one/`, `consistent-2d-reels/` | Separate small projects, each with its own README. |
 
 ## Build and run
 
@@ -106,15 +105,13 @@ cmake --build build
 
 Vanilla JavaScript with Canvas 2D, CSS, WebAudio and localStorage. No framework, no bundler, no runtime dependencies. The build script is Node. The prototype is C++17 with GDI+ and Win32. The art is original and was generated with an image model; the prompts are in `ARTWORK.md`.
 
-## Other projects in this repo
+## Other projects by the same author
 
-Three small projects live here that are not part of the game:
+These used to live in this repo and now have their own:
 
-- `calculate-ai-pwa`: an offline calculator PWA. Its "Ask AI" tab needs a server-side proxy to hold the API key, so it does not answer as shipped; its own README says why and what it would take.
-- `jarvis-all-in-one`: a Windows Python/Tkinter desktop assistant.
-- `consistent-2d-reels`: a skill prompt for making consistent 2D animation reels.
-
-Each folder has its own README.
+- [calculate-ai-pwa](https://github.com/tejavision/calculate-ai-pwa): an offline calculator PWA. Its "Ask AI" tab needs a server-side proxy to hold the API key, so it does not answer as shipped; its README says why and what it would take.
+- [jarvis-all-in-one](https://github.com/tejavision/jarvis-all-in-one): a Windows Python/Tkinter desktop assistant.
+- [consistent-2d-reels](https://github.com/tejavision/consistent-2d-reels): a skill prompt for making consistent 2D animation reels.
 
 ## Feedback
 
